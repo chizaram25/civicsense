@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════
+   CIVICSENSE — Refero design language
+   Dark. Precise. Robust.
+   ════════════════════════════════════ */
+
+:root {
+  /* Canvas & surfaces */
+  --cs-bg: #171721;            /* onyx canvas */
+  --cs-surface: #1e1e2a;       /* graphite card */
+  --cs-surface-alt: #242430;   /* elevated surface */
+  --cs-glass: rgba(23, 23, 33, 0.72);
+
+  /* Ink / buttons */
+  --cs-primary: #272735;       /* obsidian button / dark ink */
+  --cs-primary-light: #33333f; /* obsidian hover */
+  --cs-primary-bg: #1a1a26;    /* subtle tinted fill */
+
+  /* Steel (borders & muted) */
+  --cs-steel: #70707d;         /* slate border */
+  --cs-steel-light: #8a8a98;
+
+  /* Accent — cobalt */
+  --cs-brass: #5266eb;
+  --cs-brass-light: #6b7df0;
+
+  /* Semantic */
+  --cs-burgundy: #e5484d;      /* danger */
+  --cs-teal-muted: #3ddc97;    /* success */
+  --cs-teal: #3ddc97;          /* success alias */
+
+  /* Text */
+  --cs-text: #ededf3;          /* ivory */
+  --cs-text-secondary: #c3c3cc;/* ash */
+  --cs-text-muted: #767680;
+
+  /* Borders */
+  --cs-border: #2b2b39;        /* subtle outline */
+  --cs-border-bold: #70707d;   /* slate — strong */
+
+  /* Radius */
+  --cs-radius-sm: 4px;
+  --cs-radius: 8px;
+  --cs-radius-md: 12px;
+  --cs-radius-lg: 16px;
+  --cs-radius-xl: 32px;
+}
+
+@theme inline {
+  --color-background: var(--cs-bg);
+  --color-foreground: var(--cs-text);
+  --font-sans: 'Arcadia', 'Arcadia Display', var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --color-cs-primary: var(--cs-primary);
+  --color-cs-primary-light: var(--cs-primary-light);
+  --color-cs-primary-bg: var(--cs-primary-bg);
+  --color-cs-steel: var(--cs-steel);
+  --color-cs-steel-light: var(--cs-steel-light);
+  --color-cs-brass: var(--cs-brass);
+  --color-cs-brass-light: var(--cs-brass-light);
+  --color-cs-burgundy: var(--cs-burgundy);
+  --color-cs-teal-muted: var(--cs-teal-muted);
+  --color-cs-teal: var(--cs-teal);
+  --color-cs-bg: var(--cs-bg);
+  --color-cs-surface: var(--cs-surface);
+  --color-cs-surface-alt: var(--cs-surface-alt);
+  --color-cs-text: var(--cs-text);
+  --color-cs-text-secondary: var(--cs-text-secondary);
+  --color-cs-text-muted: var(--cs-text-muted);
+  --color-cs-border: var(--cs-border);
+  --color-cs-border-bold: var(--cs-border-bold);
+}
+
+/* ── Typography scale (refero) ── */
+@theme {
+  --text-caption: 12px;
+  --text-caption--line-height: 1;
+  --text-caption--letter-spacing: 0.12px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1;
+  --text-body-sm--letter-spacing: 0.07px;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.35;
+  --text-subheading: 21px;
+  --text-subheading--line-height: 1.35;
+  --text-heading-sm: 28px;
+  --text-heading-sm--line-height: 1.2;
+  --text-heading-sm--letter-spacing: 0.42px;
+  --text-heading: 32px;
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: 0.48px;
+  --text-heading-lg: 42px;
+  --text-heading-lg--line-height: 1.15;
+  --text-heading-lg--letter-spacing: 0.42px;
+  --text-display: 65px;
+  --text-display--line-height: 1.1;
+}
+
+/* ── Base ── */
+body {
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Ambient cobalt glow ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(82, 102, 235, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(82, 102, 235, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 50% 92%, rgba(61, 220, 151, 0.05) 0%, transparent 45%);
+  background-size: 100% 100%;
+  animation: bg-shift 24s ease-in-out infinite;
+}
+
+@keyframes bg-shift {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.02) translateX(10px); }
+  50% { transform: scale(1.01) translateY(-8px); }
+  75% { transform: scale(1.02) translateX(-6px); }
+}
+
+/* ── Subtle grid pattern overlay ── */
+.bg-pattern {
+  background-image:
+    linear-gradient(rgba(112, 112, 125, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 112, 125, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cs-steel); border-radius: 3px; }
+
+/* ── Focus ── */
+*:focus-visible {
+  outline: 2px solid var(--cs-brass);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Animations ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in { animation: fade-in 0.5s ease-out both; }
+.animate-scale-in { animation: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+.animate-slide-in-left { animation: slide-in-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Stagger children */
+.stagger > * {
+  opacity: 0;
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 100ms; }
+.stagger > *:nth-child(3) { animation-delay: 200ms; }
+.stagger > *:nth-child(4) { animation-delay: 300ms; }
+.stagger > *:nth-child(5) { animation-delay: 400ms; }
+.stagger > *:nth-child(6) { animation-delay: 500ms; }
+
+/* ── Glass card ── */
+.glass {
+  background: var(--cs-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Leaflet ── */
+.leaflet-container {
+  border-radius: var(--cs-radius-md);
+  border: 1px solid var(--cs-border);
+  z-index: 0;
+  background: var(--cs-surface);
+}
+
+/* ════════════════════════════════════
+   3D DEPTH — bold & immersive
+   ════════════════════════════════════ */
+
+/* Layered 3D card — use on cards/sections that should pop */
+.card-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 8px 20px -6px rgba(0, 0, 0, 0.5),
+    0 24px 48px -16px rgba(0, 0, 0, 0.6);
+}
+
+.card-3d:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-2deg) scale(1.01);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 20px 40px -12px rgba(0, 0, 0, 0.6),
+    0 48px 90px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* 3D press depth for buttons */
+.btn-3d {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.3),
+    0 10px 20px -8px rgba(0, 0, 0, 0.5);
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+}
+.btn-3d:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* Perspective wrapper for tilt-on-scroll sections */
+.perspective-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Gentle floating depth for stat tiles */
+.tile-3d {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+}
+.tile-3d:hover {
+  transform: translateY(-6px) translateZ(20px);
+  box-shadow: 0 28px 55px -18px rgba(0, 0, 0, 0.6);
+}

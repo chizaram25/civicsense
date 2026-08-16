@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" width="1600" height="1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101019"/>
+      <stop offset="0.55" stop-color="#171721"/>
+      <stop offset="1" stop-color="#1e1e2a"/>
+    </linearGradient>
+    <radialGradient id="glowBrass" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5266eb" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5266eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5266eb" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5266eb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="groundFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171721" stop-opacity="0"/>
+      <stop offset="1" stop-color="#101019" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- Ambient glows -->
+  <ellipse cx="620" cy="360" rx="460" ry="320" fill="url(#glowBrass)"/>
+  <ellipse cx="1050" cy="560" rx="520" ry="360" fill="url(#glowTeal)"/>
+
+  <!-- Ground plane (isometric diamond) -->
+  <polygon points="800,340 1560,660 800,980 40,660" fill="#1C2026" opacity="0.55"/>
+  <polygon points="800,340 1560,660 800,980 40,660" fill="none" stroke="#2D3239" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Ground grid lines -->
+  <g stroke="#2D3239" stroke-opacity="0.22" stroke-width="1">
+    <line x1="230" y1="570" x2="1370" y2="750"/>
+    <line x1="420" y1="480" x2="1180" y2="660"/>
+    <line x1="610" y1="390" x2="990" y2="570"/>
+    <line x1="1370" y1="570" x2="230" y2="750"/>
+    <line x1="1180" y1="480" x2="420" y2="660"/>
+    <line x1="990" y1="390" x2="610" y2="570"/>
+  </g>
+
+  <!-- ============ BUILDINGS ============ -->
+  <!-- B1 - tallest tower (teal top) -->
+  <polygon points="580,242 660,290 580,338 500,290" fill="#5266eb"/>
+  <polygon points="660,290 580,338 580,678 660,630" fill="#23272E"/>
+  <polygon points="580,338 500,290 500,630 580,678" fill="#14161A"/>
+
+  <!-- B2 -->
+  <polygon points="420,288 490,330 420,372 350,330" fill="#2E343C"/>
+  <polygon points="490,330 420,372 420,632 490,590" fill="#23272E"/>
+  <polygon points="420,372 350,330 350,590 420,632" fill="#14161A"/>
+
+  <!-- B3 -->
+  <polygon points="740,278 810,320 740,362 670,320" fill="#2E343C"/>
+  <polygon points="810,320 740,362 740,642 810,600" fill="#23272E"/>
+  <polygon points="740,362 670,320 670,600 740,642" fill="#14161A"/>
+
+  <!-- B4 -->
+  <polygon points="900,314 960,350 900,386 840,350" fill="#2E343C"/>
+  <polygon points="960,350 900,386 900,606 960,570" fill="#23272E"/>
+  <polygon points="900,386 840,350 840,570 900,606" fill="#14161A"/>
+
+  <!-- B5 - brass tower -->
+  <polygon points="1080,332 1160,380 1080,428 1000,380" fill="#5266eb"/>
+  <polygon points="1160,380 1080,428 1080,728 1160,680" fill="#23272E"/>
+  <polygon points="1080,428 1000,380 1000,680 1080,728" fill="#14161A"/>
+
+  <!-- B6 -->
+  <polygon points="1240,298 1310,340 1240,382 1170,340" fill="#2E343C"/>
+  <polygon points="1310,340 1240,382 1240,632 1310,590" fill="#23272E"/>
+  <polygon points="1240,382 1170,340 1170,590 1240,632" fill="#14161A"/>
+
+  <!-- B7 -->
+  <polygon points="340,394 400,430 340,466 280,430" fill="#2E343C"/>
+  <polygon points="400,430 340,466 340,646 400,610" fill="#23272E"/>
+  <polygon points="340,466 280,430 280,610 340,646" fill="#14161A"/>
+
+  <!-- B8 -->
+  <polygon points="500,428 570,470 500,512 430,470" fill="#3A3F45"/>
+  <polygon points="570,470 500,512 500,662 570,620" fill="#23272E"/>
+  <polygon points="500,512 430,470 430,620 500,662" fill="#14161A"/>
+
+  <!-- B9 -->
+  <polygon points="660,384 720,420 660,456 600,420" fill="#2E343C"/>
+  <polygon points="720,420 660,456 660,656 720,620" fill="#23272E"/>
+  <polygon points="660,456 600,420 600,620 660,656" fill="#14161A"/>
+
+  <!-- B10 -->
+  <polygon points="820,418 890,460 820,502 750,460" fill="#2E343C"/>
+  <polygon points="890,460 820,502 820,662 890,620" fill="#23272E"/>
+  <polygon points="820,502 750,460 750,620 820,662" fill="#14161A"/>
+
+  <!-- B11 -->
+  <polygon points="980,394 1040,430 980,466 920,430" fill="#2E343C"/>
+  <polygon points="1040,430 980,466 980,656 1040,620" fill="#23272E"/>
+  <polygon points="980,466 920,430 920,620 980,656" fill="#14161A"/>
+
+  <!-- B12 -->
+  <polygon points="1140,428 1210,470 1140,512 1070,470" fill="#2E343C"/>
+  <polygon points="1210,470 1140,512 1140,652 1210,610" fill="#23272E"/>
+  <polygon points="1140,512 1070,470 1070,610 1140,652" fill="#14161A"/>
+
+  <!-- B13 - teal top -->
+  <polygon points="1320,404 1380,440 1320,476 1260,440" fill="#5266eb"/>
+  <polygon points="1380,440 1320,476 1320,646 1380,610" fill="#23272E"/>
+  <polygon points="1320,476 1260,440 1260,610 1320,646" fill="#14161A"/>
+
+  <!-- B14 -->
+  <polygon points="430,524 490,560 430,596 370,560" fill="#2E343C"/>
+  <polygon points="490,560 430,596 430,716 490,680" fill="#23272E"/>
+  <polygon points="430,596 370,560 370,680 430,716" fill="#14161A"/>
+
+  <!-- B15 -->
+  <polygon points="590,498 660,540 590,582 520,540" fill="#2E343C"/>
+  <polygon points="660,540 590,582 590,692 660,650" fill="#23272E"/>
+  <polygon points="590,582 520,540 520,650 590,692" fill="#14161A"/>
+
+  <!-- B16 -->
+  <polygon points="760,544 820,580 760,616 700,580" fill="#3A3F45"/>
+  <polygon points="820,580 760,616 760,716 820,680" fill="#23272E"/>
+  <polygon points="760,616 700,580 700,680 760,716" fill="#14161A"/>
+
+  <!-- B17 -->
+  <polygon points="920,508 990,550 920,592 850,550" fill="#2E343C"/>
+  <polygon points="990,550 920,592 920,712 990,670" fill="#23272E"/>
+  <polygon points="920,592 850,550 850,670 920,712" fill="#14161A"/>
+
+  <!-- B18 -->
+  <polygon points="1100,544 1160,580 1100,616 1040,580" fill="#2E343C"/>
+  <polygon points="1160,580 1100,616 1100,706 1160,670" fill="#23272E"/>
+  <polygon points="1100,616 1040,580 1040,670 1100,706" fill="#14161A"/>
+
+  <!-- B19 -->
+  <polygon points="1260,524 1320,560 1260,596 1200,560" fill="#2E343C"/>
+  <polygon points="1320,560 1260,596 1260,706 1320,670" fill="#23272E"/>
+  <polygon points="1260,596 1200,560 1200,670 1260,706" fill="#14161A"/>
+
+  <!-- Map pins (glowing brass dots) -->
+  <g>
+    <circle cx="580" cy="290" r="5" fill="#5266eb"/>
+    <circle cx="580" cy="290" r="12" fill="#5266eb" opacity="0.35"/>
+    <circle cx="1080" cy="380" r="5" fill="#5266eb"/>
+    <circle cx="1080" cy="380" r="12" fill="#5266eb" opacity="0.35"/>
+    <circle cx="760" cy="580" r="5" fill="#6b7df0"/>
+    <circle cx="760" cy="580" r="12" fill="#6b7df0" opacity="0.35"/>
+    <circle cx="920" cy="550" r="4" fill="#5266eb"/>
+    <circle cx="920" cy="550" r="10" fill="#5266eb" opacity="0.4"/>
+  </g>
+
+  <!-- Ground fade into page background -->
+  <rect x="0" y="600" width="1600" height="400" fill="url(#groundFade)"/>
+</svg>
