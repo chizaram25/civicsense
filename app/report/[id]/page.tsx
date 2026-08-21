@@ -8,6 +8,7 @@ import StatusTimeline from '@/components/report/StatusTimeline';
 import AIAnalysisCard from '@/components/report/AIAnalysisCard';
 import VerifyResolution from '@/components/report/VerifyResolution';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import Icon from '@/components/ui/Icon';
 import { getStatusColor, getCategoryIcon, getCategoryLabel, getSeverityColor, formatDateTime, getImpactLabel } from '@/lib/utils';
 import { useToast } from '@/components/ui/Toast';
 import api from '@/lib/api';
@@ -55,7 +56,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
   if (loading) return <LoadingSpinner label="Loading report..." />;
   if (!report) return (
     <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-      <span className="text-5xl">🔍</span>
+      <Icon name="search-outline" className="text-5xl text-cs-text-muted" />
       <h1 className="text-xl font-bold text-cs-text mt-4">Report not found</h1>
     </div>
   );
@@ -66,7 +67,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-2xl">{getCategoryIcon(report.category)}</span>
+            <Icon name={getCategoryIcon(report.category)} className="text-2xl text-cs-text-muted" />
             <Badge variant="neutral">{getCategoryLabel(report.category)}</Badge>
             <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusColor(report.status)}`}>
               {report.status.replace('_', ' ')}
@@ -84,7 +85,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
             onClick={handleUpvote}
             loading={upvoting}
           >
-            👍 {report.upvoteCount}
+            <Icon name="thumbs-up-outline" className="text-base" /> {report.upvoteCount}
           </Button>
         </div>
       </div>

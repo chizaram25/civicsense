@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
+import Icon from '@/components/ui/Icon';
 import { timeAgo, getCategoryIcon, getCategoryLabel, getSeverityColor, truncate } from '@/lib/utils';
 import type { IReport } from '@/types';
 
@@ -25,7 +26,7 @@ export default function ReportCard({ report }: { report: IReport }) {
           </div>
         ) : (
           <div className="relative -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-4 h-48 bg-cs-surface-alt rounded-t-2xl border-b border-cs-border flex items-center justify-center">
-            <span className="text-5xl">{getCategoryIcon(report.category)}</span>
+            <Icon name={getCategoryIcon(report.category)} className="text-5xl text-cs-text-muted" />
           </div>
         )}
 
@@ -35,7 +36,7 @@ export default function ReportCard({ report }: { report: IReport }) {
             <h3 className="font-bold text-cs-text leading-snug tracking-tight">
               {truncate(report.title, 80)}
             </h3>
-            <span className="text-xl flex-shrink-0">{getCategoryIcon(report.category)}</span>
+            <Icon name={getCategoryIcon(report.category)} className="text-xl flex-shrink-0 text-cs-text-muted" />
           </div>
 
           <p className="text-sm text-cs-text-secondary line-clamp-2 leading-relaxed">
@@ -57,7 +58,10 @@ export default function ReportCard({ report }: { report: IReport }) {
           </div>
 
           <div className="flex items-center justify-between text-xs font-medium text-cs-text-muted pt-2 border-t-2 border-cs-border">
-            <span>📍 {truncate(report.location.address || 'Location tagged', 28)}</span>
+            <span className="flex items-center gap-1">
+              <Icon name="location-outline" className="text-sm" />
+              {truncate(report.location.address || 'Location tagged', 28)}
+            </span>
             <span>{timeAgo(report.createdAt)}</span>
           </div>
 

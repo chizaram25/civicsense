@@ -1,6 +1,7 @@
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
-import type { IWard, WardStats } from '@/types';
+import Icon from '@/components/ui/Icon';
+import type { IWard } from '@/types';
 
 interface WardScorecardProps {
   ward: IWard;
@@ -42,7 +43,10 @@ export default function WardScorecard({ ward, rank }: WardScorecardProps) {
           <p className="text-xs text-cs-text-muted mt-0.5">Ward {ward.code}</p>
         </div>
         <Badge variant={stats.citizenSatisfaction >= 70 ? 'success' : 'warning'}>
-          {stats.citizenSatisfaction >= 70 ? '👍' : '👀'} {stats.citizenSatisfaction}% satisfaction
+          <span className="flex items-center gap-1">
+            <Icon name={stats.citizenSatisfaction >= 70 ? 'thumbs-up-outline' : 'eye-outline'} className="text-xs" />
+            {stats.citizenSatisfaction}% satisfaction
+          </span>
         </Badge>
       </div>
 

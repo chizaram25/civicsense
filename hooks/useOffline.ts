@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import api from '@/lib/api';
 
 interface OfflineReport {
@@ -14,26 +14,39 @@ interface OfflineReport {
   timestamp: number;
 }
 
+const QUEUE_KEY = 'civicsense-offline-queue';
+
+function readQueue(): OfflineReport[] {
+  try {
+    const saved = localStorage.getItem(QUEUE_KEY);
+    return saved ? (JSON.parse(saved) as OfflineReport[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeQueue(queue: OfflineReport[]): void {
+  try {
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+  } catch {
+    // Storage may be unavailable (private mode) — ignore.
+  }
+}
+
 export function useOffline() {
   const [isOnline, setIsOnline] = useState(true);
   const [queue, setQueue] = useState<OfflineReport[]>([]);
+  const syncingRef = useRef(false);
 
   useEffect(() => {
     setIsOnline(navigator.onLine);
+    setQueue(readQueue());
 
     const goOnline = () => setIsOnline(true);
     const goOffline = () => setIsOnline(false);
 
     window.addEventListener('online', goOnline);
     window.addEventListener('offline', goOffline);
-
-    // Load queue from localStorage
-    try {
-      const saved = localStorage.getItem('civicsense-offline-queue');
-      if (saved) setQueue(JSON.parse(saved));
-    } catch {
-      // ignore
-    }
 
     return () => {
       window.removeEventListener('online', goOnline);
@@ -49,7 +62,7 @@ export function useOffline() {
     };
     setQueue((prev) => {
       const next = [...prev, draft];
-      localStorage.setItem('civicsense-offline-queue', JSON.stringify(next));
+      writeQueue(next);
       return next;
     });
   }, []);
@@ -57,33 +70,51 @@ export function useOffline() {
   const removeFromQueue = useCallback((id: string) => {
     setQueue((prev) => {
       const next = prev.filter((r) => r.id !== id);
-      localStorage.setItem('civicsense-offline-queue', JSON.stringify(next));
+      writeQueue(next);
       return next;
     });
   }, []);
 
   const syncQueue = useCallback(async (): Promise<number> => {
+    // Prevent overlapping sync runs (e.g. from re-renders or the online event).
+    if (syncingRef.current) return 0;
+    syncingRef.current = true;
+
     let synced = 0;
-    for (const draft of queue) {
-      try {
-        const res = await api.createReport({
-          title: draft.title,
-          description: draft.description,
-          category: draft.category,
-          lat: draft.lat!,
-          lng: draft.lng!,
-          photoDataUrl: draft.photoDataUrl || undefined,
-        });
-        if (res.success) {
-          removeFromQueue(draft.id);
-          synced++;
+    try {
+      // Read the latest drafts from storage so we never act on a stale snapshot.
+      const drafts = readQueue();
+      for (const draft of drafts) {
+        try {
+          const res = await api.createReport({
+            title: draft.title,
+            description: draft.description,
+            category: draft.category,
+            lat: draft.lat!,
+            lng: draft.lng!,
+            photoDataUrl: draft.photoDataUrl || undefined,
+          });
+          if (res.success) {
+            removeFromQueue(draft.id);
+            synced++;
+          }
+        } catch {
+          break; // Still offline or a network error — stop and retry later.
         }
-      } catch {
-        break; // Stop syncing on failure
       }
+    } finally {
+      syncingRef.current = false;
     }
+
     return synced;
-  }, [queue, removeFromQueue]);
+  }, [removeFromQueue]);
+
+  // Auto-submit queued drafts the moment the app is online (incl. on first load).
+  useEffect(() => {
+    if (isOnline) {
+      syncQueue();
+    }
+  }, [isOnline, syncQueue]);
 
   return { isOnline, queue, saveDraft, removeFromQueue, syncQueue, queueCount: queue.length };
 }

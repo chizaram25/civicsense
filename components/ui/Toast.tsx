@@ -2,6 +2,7 @@
 
 import { useEffect, useState, createContext, useContext, useCallback } from 'react';
 import { cn } from '@/lib/utils';
+import Icon from '@/components/ui/Icon';
 
 type ToastType = 'success' | 'error' | 'info';
 
@@ -60,12 +61,23 @@ function ToastNotification({ item, onDismiss }: { item: ToastItem; onDismiss: (i
         item.type === 'info' && 'bg-cs-primary-light text-white border border-cs-border'
       )}
     >
-      <span>
-        {item.type === 'success' ? '✅' : item.type === 'error' ? '❌' : 'ℹ️'}
-      </span>
+      <Icon
+        name={
+          item.type === 'success'
+            ? 'checkmark-circle'
+            : item.type === 'error'
+              ? 'close-circle'
+              : 'information-circle'
+        }
+        className="text-lg flex-shrink-0"
+      />
       <span className="flex-1">{item.message}</span>
-      <button onClick={() => onDismiss(item.id)} className="opacity-70 hover:opacity-100">
-        ✕
+      <button
+        onClick={() => onDismiss(item.id)}
+        className="opacity-70 hover:opacity-100"
+        aria-label="Dismiss"
+      >
+        <Icon name="close-outline" className="text-base" />
       </button>
     </div>
   );

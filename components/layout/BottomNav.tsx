@@ -2,78 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-
-function Icon({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
-}
+import Icon from '@/components/ui/Icon';
 
 const navItems = [
-  {
-    href: '/',
-    label: 'Home',
-    icon: (
-      <Icon>
-        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z" />
-      </Icon>
-    ),
-  },
-  {
-    href: '/map',
-    label: 'Map',
-    icon: (
-      <Icon>
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-        <circle cx="12" cy="10" r="3" />
-      </Icon>
-    ),
-  },
-  {
-    href: '/report',
-    label: 'Report',
-    icon: (
-      <Icon>
-        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z" />
-        <circle cx="12" cy="13" r="3" />
-      </Icon>
-    ),
-  },
-  {
-    href: '/dashboard',
-    label: 'Stats',
-    icon: (
-      <Icon>
-        <path d="M3 3v18h18" />
-        <path d="M18 17V9" />
-        <path d="M13 17V5" />
-        <path d="M8 17v-3" />
-      </Icon>
-    ),
-  },
-  {
-    href: '/profile',
-    label: 'You',
-    icon: (
-      <Icon>
-        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-        <circle cx="12" cy="7" r="4" />
-      </Icon>
-    ),
-  },
+  { href: '/', label: 'Home', icon: 'home-outline', iconActive: 'home' },
+  { href: '/map', label: 'Map', icon: 'location-outline', iconActive: 'location' },
+  { href: '/report', label: 'Report', icon: 'camera-outline', iconActive: 'camera' },
+  { href: '/dashboard', label: 'Stats', icon: 'stats-chart-outline', iconActive: 'stats-chart' },
+  { href: '/profile', label: 'You', icon: 'person-outline', iconActive: 'person' },
 ];
 
 export default function BottomNav() {
@@ -102,9 +39,10 @@ export default function BottomNav() {
                   isActive && 'bg-cs-brass/20 group-hover:bg-cs-brass/30'
                 )}
               >
-                <span className={cn('block', isActive && 'text-cs-brass-light')}>
-                  {item.icon}
-                </span>
+                <Icon
+                  name={isActive ? item.iconActive : item.icon}
+                  className={cn('block h-5 w-5', isActive && 'text-cs-brass-light')}
+                />
               </span>
               <span
                 className={cn(

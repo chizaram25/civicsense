@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import Icon from '@/components/ui/Icon';
 import { useToast } from '@/components/ui/Toast';
 import api from '@/lib/api';
 
@@ -42,7 +43,7 @@ export default function RegisterPage() {
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-8">
       <Card className="w-full max-w-md animate-scale-in">
         <div className="text-center mb-8">
-          <span className="text-4xl">🏛️</span>
+          <Icon name="business-outline" className="text-4xl text-cs-brass" />
           <h1 className="text-2xl font-bold text-cs-text mt-3">Join CivicSense</h1>
           <p className="text-cs-text-secondary mt-1">
             Start making your community better

@@ -4,38 +4,72 @@
 
 CivicSense is a civic-issue reporting platform that uses AI to categorize issues, community validation to prioritize them, and public scorecards to hold authorities accountable.
 
+> **This repository is the frontend.** The REST API lives in a separate repo → [chizaram25/civicsense-backend](https://github.com/chizaram25/civicsense-backend)
+
 ---
 
 ## ✨ Features
 
 | Feature | Description |
 |---|---|
-| 🤖 **AI Auto-Analysis** | Gemini AI analyzes photos → categorizes issue, assesses severity, calculates impact score |
-| 🗺️ **Interactive Map** | Browse all reported issues on a live map with severity-based markers |
-| 👍 **Community Validation** | Upvote existing reports — issues with community backing rise to the top |
-| ✅ **Resolution Verification** | When authorities mark "fixed," citizens verify the fix is real |
-| 🏘️ **Ward Scorecards** | Public dashboard comparing response times, resolution rates, and satisfaction by ward |
-| 🔮 **Predictive Insights** | AI detects emerging trends — "Drainage reports up 300% in Ward B after rain" |
-| 📱 **Offline PWA** | Report issues without internet — auto-syncs when back online |
-| 📲 **SMS/WhatsApp Alerts** | Twilio-powered notifications for status changes and verification requests |
+| 🤖 **AI Auto-Analysis** | Gemini 2.0 Flash analyzes a photo + description → categorizes the issue, grades severity, and calculates an impact score (0–100) with a suggested municipal department |
+| 🗺️ **Interactive Map** | Browse all reports on a live Leaflet map with severity-based markers, plus a heatmap and location-based filters |
+| 📍 **Nearby Reports** | Geospatial lookup (`$nearSphere`) surfaces issues within a radius of any location |
+| 👍 **Community Validation** | Upvote reports — issues with community backing rise to the top (milestone alerts at 50 votes) |
+| ✅ **Resolution Verification** | When officials mark an issue "resolved," citizens confirm the fix — 2+ verifications auto-flips the report to **verified** |
+| 🏘️ **Ward Scorecards** | Public dashboard comparing response time, resolution time, and citizen satisfaction per ward |
+| 🔮 **Predictive Insights** | AI + analytics detect emerging trends — "Drainage reports up 300% in Ward B after rain" |
+| 📊 **Live Analytics** | 30-day trend charts, category breakdowns, and a report heatmap |
+| 📱 **Offline PWA** | Report issues without internet — installable, with a service worker and app manifest |
+| 📲 **SMS / WhatsApp Alerts** | Twilio-powered notifications for status changes, verification requests, and upvote milestones |
+
+---
+
+## 🏗️ Architecture
+
+CivicSense is a **decoupled two-tier app**:
+
+```
+┌─────────────────────┐        ┌──────────────────────────┐
+│   civicsense        │  HTTP  │   civicsense-backend     │
+│  (Next.js 16 SPA)   │ ─────► │  (Express REST API)      │
+│  Vercel             │  JSON  │  Render                  │
+└─────────────────────┘        │   ┌─────────────────┐    │
+                               │   │ MongoDB Atlas    │    │
+                               │   │ Gemini / Cloudinary │ │
+                               │   │ Twilio (SMS/WA)  │    │
+                               │   └─────────────────┘    │
+                               └──────────────────────────┘
+```
+
+- The frontend is a pure client (no API routes) that calls the Express backend via `NEXT_PUBLIC_API_URL`.
+- Auth is **JWT-based** — the token is stored in `localStorage` and sent as a `Bearer` token.
 
 ---
 
 ## 🛠️ Tech Stack
 
+**Frontend (this repo)**
+
 | Layer | Technology |
 |---|---|
-| **Frontend + API** | Next.js 16 (App Router) |
-| **Language** | TypeScript |
-| **Styling** | Tailwind CSS 4 + Custom Design System |
-| **Database** | MongoDB Atlas + Mongoose |
-| **AI** | Google Gemini 2.0 Flash |
-| **Image Storage** | Cloudinary |
-| **Auth** | NextAuth.js (Credentials + JWT) |
-| **Maps** | Leaflet (OpenStreetMap) |
-| **Charts** | Chart.js + react-chartjs-2 |
-| **Notifications** | Twilio (SMS + WhatsApp) |
-| **Deployment** | Vercel |
+| Framework | Next.js 16 (App Router) |
+| UI | React 19 + TypeScript |
+| Styling | Tailwind CSS 4 |
+| Maps | Leaflet + react-leaflet (OpenStreetMap) |
+| Charts | Chart.js + react-chartjs-2 |
+| PWA | Service Worker + Web App Manifest |
+
+**Backend ([civicsense-backend](https://github.com/chizaram25/civicsense-backend))**
+
+| Layer | Technology |
+|---|---|
+| Runtime | Node.js + Express + TypeScript |
+| Database | MongoDB Atlas + Mongoose |
+| Auth | JWT (jsonwebtoken) + bcryptjs |
+| AI | Google Gemini 2.0 Flash |
+| Image Storage | Cloudinary |
+| Notifications | Twilio (SMS + WhatsApp) |
 
 ---
 
@@ -44,15 +78,13 @@ CivicSense is a civic-issue reporting platform that uses AI to categorize issues
 ### Prerequisites
 
 - Node.js 18+
-- MongoDB Atlas account (free tier works)
-- Cloudinary account (free tier works)
-- Google Gemini API key
-- Twilio account (optional, for SMS)
+- A running instance of the [backend](https://github.com/chizaram25/civicsense-backend) (see its README)
 
 ### Installation
 
 ```bash
 # Clone the repo
+git clone https://github.com/chizaram25/civicsense.git
 cd civicsense
 
 # Install dependencies
@@ -61,8 +93,10 @@ npm install
 # Copy environment variables
 cp .env.local.example .env.local
 
-# Fill in your API keys in .env.local
-# Then start the dev server
+# Point the frontend at your backend
+# (edit NEXT_PUBLIC_API_URL in .env.local)
+
+# Start the dev server
 npm run dev
 ```
 
@@ -70,20 +104,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Environment Variables
 
+The frontend only needs one variable:
+
 ```env
-MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/civicsense
-NEXTAUTH_SECRET=your-random-secret
-NEXTAUTH_URL=http://localhost:3000
-GEMINI_API_KEY=your-gemini-key
-CLOUDINARY_CLOUD_NAME=your-cloud
-CLOUDINARY_API_KEY=your-key
-CLOUDINARY_API_SECRET=your-secret
-TWILIO_ACCOUNT_SID=your-sid       # optional
-TWILIO_AUTH_TOKEN=your-token      # optional
-TWILIO_PHONE_NUMBER=+1234567890   # optional
-TWILIO_WHATSAPP_NUMBER=+1234567890 # optional
+# URL of the Express backend
+NEXT_PUBLIC_API_URL=http://localhost:4000
+
+# Public base URL of this app
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
+
+All database, AI, Cloudinary, and Twilio credentials live in the **backend** `.env`.
 
 ---
 
@@ -92,39 +123,34 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 civicsense/
 ├── app/
-│   ├── api/               # API routes
-│   │   ├── auth/          # Authentication
-│   │   ├── reports/       # Report CRUD + upvote + verify + nearby
-│   │   ├── wards/         # Ward data + stats
-│   │   ├── analytics/     # Trends + heatmap
-│   │   ├── notifications/ # SMS/WhatsApp
-│   │   └── upload/        # Cloudinary uploads
-│   ├── auth/              # Login + Register pages
-│   ├── report/            # Report form + detail
-│   ├── map/               # Interactive map
-│   ├── dashboard/         # Ward scorecards + analytics
-│   └── profile/           # User profile + preferences
+│   ├── layout.tsx            # Root layout
+│   ├── page.tsx              # Home
+│   ├── manifest.ts           # PWA manifest
+│   ├── providers.tsx
+│   ├── auth/
+│   │   ├── login/page.tsx
+│   │   └── register/page.tsx
+│   ├── report/
+│   │   ├── page.tsx          # New report form
+│   │   └── [id]/page.tsx     # Report detail
+│   ├── map/page.tsx          # Interactive map
+│   ├── dashboard/page.tsx    # Scorecards + analytics
+│   └── profile/page.tsx      # User profile + notification prefs
 ├── components/
-│   ├── ui/                # Design system (Button, Card, Badge, Modal, etc.)
-│   ├── layout/            # Navbar, Footer, BottomNav
-│   ├── report/            # ReportCard, StatusTimeline, AIAnalysisCard
-│   ├── map/               # IssueMap, MapFilters
-│   ├── dashboard/         # WardScorecard, TrendChart, PredictiveInsights
-│   └── home/              # Hero, StatsBar, RecentReports
+│   ├── ui/                   # Design system (Button, Card, Badge, Modal, Toast, …)
+│   ├── layout/               # Navbar, Footer, BottomNav (floating pill)
+│   ├── home/                 # Hero, StatsBar, RecentReports
+│   ├── report/               # ReportCard, AIAnalysisCard, StatusTimeline, VerifyResolution
+│   ├── map/                  # IssueMap, MapFilters
+│   └── dashboard/            # DashboardOverview, WardScorecard, WardAnalytics, TrendChart, CategoryBreakdown, PredictiveInsights
 ├── lib/
-│   ├── models/            # Mongoose models (Report, User, Ward, Notification)
-│   ├── mongodb.ts         # MongoDB connection
-│   ├── gemini.ts          # Gemini AI integration
-│   ├── cloudinary.ts      # Image upload
-│   ├── twilio.ts          # SMS/WhatsApp
-│   ├── auth.ts            # NextAuth config
-│   ├── analytics.ts       # Predictive engine
-│   └── utils.ts           # Helpers
-├── hooks/                 # Custom React hooks
-├── types/                 # TypeScript types
-├── public/sw.js           # Service Worker (PWA)
-├── middleware.ts           # Auth middleware
-└── README.md
+│   ├── api.ts                # API client (talks to the Express backend)
+│   └── utils.ts
+├── hooks/                    # useReports, useWardStats, useGeolocation, useOffline, useInView
+├── types/index.ts            # Shared TypeScript types
+└── public/
+    ├── sw.js                 # Service Worker (PWA)
+    └── icons/                # PWA icons
 ```
 
 ---
@@ -132,12 +158,18 @@ civicsense/
 ## 🎥 Demo Flow
 
 1. **Register** — Create a citizen or official account
-2. **Report** — Snap a photo of a civic issue → AI categorizes it → impact score calculated
+2. **Report** — Snap a photo of a civic issue → AI categorizes it → impact score calculated → ward auto-assigned by location
 3. **Map** — Browse all reported issues on the interactive map
 4. **Upvote** — Validate important issues in your community
 5. **Track** — Follow status changes: Submitted → Acknowledged → In Progress → Resolved
 6. **Verify** — Confirm that resolved issues are actually fixed
-7. **Dashboard** — View ward scorecards and predictive insights
+7. **Dashboard** — View ward scorecards, trends, and predictive insights
+
+---
+
+## 🔗 Related
+
+- **Backend API:** [github.com/chizaram25/civicsense-backend](https://github.com/chizaram25/civicsense-backend)
 
 ---
 

@@ -1,4 +1,5 @@
 import CountUp from '@/components/ui/CountUp';
+import Icon from '@/components/ui/Icon';
 
 interface Stat {
   label: string;
@@ -15,7 +16,7 @@ export default function StatsBar({ stats }: { stats: Stat[] }) {
           className="card-3d flex items-center gap-3 p-5 rounded-2xl bg-cs-surface border border-cs-border/40 animate-fade-up"
           style={{ animationDelay: `${i * 80}ms` }}
         >
-          <span className="text-2xl">{stat.icon}</span>
+          <Icon name={stat.icon} className="text-2xl text-cs-brass flex-shrink-0" />
           <div>
             <p className="text-xl font-bold text-cs-text tracking-tight">
               {typeof stat.value === 'number' ? (

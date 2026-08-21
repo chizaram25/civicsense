@@ -1,5 +1,6 @@
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
+import Icon from '@/components/ui/Icon';
 import { getCategoryLabel, getImpactLabel } from '@/lib/utils';
 import type { AIAnalysis } from '@/types';
 
@@ -11,7 +12,7 @@ export default function AIAnalysisCard({ analysis }: { analysis: AIAnalysis }) {
   return (
     <Card className="bg-cs-primary-bg border-cs-teal-muted/30">
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-lg">🤖</span>
+        <Icon name="hardware-chip-outline" className="text-lg text-cs-teal" />
         <h3 className="font-semibold text-cs-text">AI Analysis</h3>
         <Badge variant="info">Gemini AI</Badge>
       </div>

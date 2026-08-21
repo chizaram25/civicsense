@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import Icon from '@/components/ui/Icon';
 import { useToast } from '@/components/ui/Toast';
 import api from '@/lib/api';
 
@@ -31,7 +32,7 @@ export default function VerifyResolution({ reportId }: { reportId: string }) {
   if (verified) {
     return (
       <Card className="text-center">
-        <span className="text-3xl">✅</span>
+        <Icon name="checkmark-circle" className="text-3xl text-emerald-400" />
         <p className="font-medium text-emerald-300 mt-2">You verified this resolution</p>
         <p className="text-sm text-emerald-400/80 mt-1">Thank you for keeping our community accountable!</p>
       </Card>
@@ -41,7 +42,7 @@ export default function VerifyResolution({ reportId }: { reportId: string }) {
   return (
     <Card>
       <div className="flex items-start gap-3">
-        <span className="text-2xl">📍</span>
+        <Icon name="location-outline" className="text-2xl text-cs-text-muted mt-0.5" />
         <div className="flex-1">
           <p className="font-medium text-cs-text">Was this issue actually resolved?</p>
           <p className="text-sm text-cs-text-secondary mt-1 mb-4">

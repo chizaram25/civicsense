@@ -37,6 +37,26 @@ class ApiClient {
     return this.getToken();
   }
 
+  setUser(user: { name: string; email?: string }): void {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem('civicsense-user', JSON.stringify(user));
+  }
+
+  getUserSync(): { name: string; email?: string } | null {
+    if (typeof window === 'undefined') return null;
+    try {
+      const raw = localStorage.getItem('civicsense-user');
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  clearUser(): void {
+    if (typeof window === 'undefined') return;
+    localStorage.removeItem('civicsense-user');
+  }
+
   private async request<T>(
     endpoint: string,
     options: RequestInit = {}
@@ -87,6 +107,7 @@ class ApiClient {
     });
     if (res.success && res.data?.token) {
       this.setToken(res.data.token);
+      this.setUser(res.data.user);
     }
     return res;
   }
@@ -101,12 +122,14 @@ class ApiClient {
     });
     if (res.success && res.data?.token) {
       this.setToken(res.data.token);
+      this.setUser(res.data.user);
     }
     return res;
   }
 
   logout() {
     this.clearToken();
+    this.clearUser();
   }
 
   // ---- Reports ----

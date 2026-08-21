@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import AIAnalysisCard from '@/components/report/AIAnalysisCard';
+import Icon from '@/components/ui/Icon';
 import { useGeolocation } from '@/hooks/useGeolocation';
 import { useOffline } from '@/hooks/useOffline';
 import { useToast } from '@/components/ui/Toast';
@@ -12,17 +13,17 @@ import api from '@/lib/api';
 import type { AIAnalysis } from '@/types';
 
 const CATEGORIES = [
-  { value: 'pothole', label: 'Pothole', icon: '🕳️' },
-  { value: 'streetlight', label: 'Streetlight', icon: '💡' },
-  { value: 'garbage', label: 'Garbage', icon: '🗑️' },
-  { value: 'drainage', label: 'Drainage', icon: '🌊' },
-  { value: 'water', label: 'Water', icon: '💧' },
-  { value: 'electricity', label: 'Electricity', icon: '⚡' },
-  { value: 'road', label: 'Road', icon: '🛣️' },
-  { value: 'vandalism', label: 'Vandalism', icon: '🎨' },
-  { value: 'flooding', label: 'Flooding', icon: '🌧️' },
-  { value: 'noise', label: 'Noise', icon: '🔊' },
-  { value: 'other', label: 'Other', icon: '📋' },
+  { value: 'pothole', label: 'Pothole', icon: 'alert-circle-outline' },
+  { value: 'streetlight', label: 'Streetlight', icon: 'bulb-outline' },
+  { value: 'garbage', label: 'Garbage', icon: 'trash-outline' },
+  { value: 'drainage', label: 'Drainage', icon: 'rainy-outline' },
+  { value: 'water', label: 'Water', icon: 'water-outline' },
+  { value: 'electricity', label: 'Electricity', icon: 'flash-outline' },
+  { value: 'road', label: 'Road', icon: 'car-outline' },
+  { value: 'vandalism', label: 'Vandalism', icon: 'brush-outline' },
+  { value: 'flooding', label: 'Flooding', icon: 'umbrella-outline' },
+  { value: 'noise', label: 'Noise', icon: 'volume-high-outline' },
+  { value: 'other', label: 'Other', icon: 'clipboard-outline' },
 ];
 
 export default function ReportPage() {
@@ -131,7 +132,7 @@ export default function ReportPage() {
   if (submitted && aiAnalysis) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12 animate-fade-in text-center">
-        <span className="text-6xl">🎉</span>
+        <Icon name="checkmark-circle" className="text-6xl text-emerald-400" />
         <h1 className="text-2xl font-bold text-cs-text mt-4">Report Submitted!</h1>
         <p className="text-cs-text-secondary mt-2 mb-8">
           AI has analyzed your issue. Redirecting to your report...
@@ -152,7 +153,7 @@ export default function ReportPage() {
 
       {!isOnline && (
         <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-3">
-          <span className="text-xl">📡</span>
+          <Icon name="cloud-offline-outline" className="text-xl text-amber-300 flex-shrink-0" />
           <div>
             <p className="font-medium text-amber-300">You&apos;re offline</p>
             <p className="text-sm text-amber-400/80">
@@ -165,8 +166,9 @@ export default function ReportPage() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Photo */}
         <Card>
-          <label className="block font-medium text-cs-text mb-3">
-            📸 Photo <span className="text-cs-text-muted font-normal">(required)</span>
+          <label className="flex items-center gap-2 font-medium text-cs-text mb-3">
+            <Icon name="camera-outline" className="text-lg" />
+            Photo <span className="text-cs-text-muted font-normal">(recommended)</span>
           </label>
           <input
             ref={fileInputRef}
@@ -183,8 +185,9 @@ export default function ReportPage() {
                 type="button"
                 onClick={() => { setPhotoPreview(null); setPhotoDataUrl(null); }}
                 className="absolute top-3 right-3 p-2 bg-black/50 text-white rounded-full hover:bg-black/70"
+                aria-label="Remove photo"
               >
-                ✕
+                <Icon name="close-outline" className="text-base" />
               </button>
             </div>
           ) : (
@@ -193,7 +196,7 @@ export default function ReportPage() {
               onClick={() => fileInputRef.current?.click()}
               className="w-full h-48 border-2 border-dashed border-cs-border rounded-xl flex flex-col items-center justify-center gap-2 hover:border-cs-teal/50 hover:bg-cs-teal/5 transition-colors"
             >
-              <span className="text-4xl">📷</span>
+              <Icon name="camera-outline" className="text-4xl text-cs-text-muted" />
               <span className="font-medium text-cs-text-secondary">Tap to take a photo</span>
               <span className="text-xs text-cs-text-muted">or select from gallery</span>
             </button>
@@ -202,8 +205,9 @@ export default function ReportPage() {
 
         {/* Title */}
         <Card>
-          <label className="block font-medium text-cs-text mb-2" htmlFor="title">
-            📝 What&apos;s the issue?
+          <label className="flex items-center gap-2 font-medium text-cs-text mb-2" htmlFor="title">
+            <Icon name="create-outline" className="text-lg" />
+            What&apos;s the issue?
           </label>
           <input
             id="title"
@@ -219,8 +223,9 @@ export default function ReportPage() {
 
         {/* Description */}
         <Card>
-          <label className="block font-medium text-cs-text mb-2" htmlFor="description">
-            📄 Description
+          <label className="flex items-center gap-2 font-medium text-cs-text mb-2" htmlFor="description">
+            <Icon name="document-text-outline" className="text-lg" />
+            Description
           </label>
           <textarea
             id="description"
@@ -236,8 +241,9 @@ export default function ReportPage() {
 
         {/* Category */}
         <Card>
-          <label className="block font-medium text-cs-text mb-3">
-            🏷️ Category
+          <label className="flex items-center gap-2 font-medium text-cs-text mb-3">
+            <Icon name="pricetag-outline" className="text-lg" />
+            Category
           </label>
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
             {CATEGORIES.map((cat) => (
@@ -251,7 +257,7 @@ export default function ReportPage() {
                     : 'border-cs-border text-cs-text-secondary hover:border-cs-teal/30'
                 }`}
               >
-                <span className="text-xl">{cat.icon}</span>
+                <Icon name={cat.icon} className="text-xl" />
                 <span>{cat.label}</span>
               </button>
             ))}
@@ -260,8 +266,9 @@ export default function ReportPage() {
 
         {/* Location */}
         <Card>
-          <label className="block font-medium text-cs-text mb-2">
-            📍 Location
+          <label className="flex items-center gap-2 font-medium text-cs-text mb-2">
+            <Icon name="location-outline" className="text-lg" />
+            Location
           </label>
           {geoLoading ? (
             <p className="text-sm text-cs-text-muted">Getting your location...</p>
@@ -274,8 +281,9 @@ export default function ReportPage() {
             </div>
           ) : (
             <div>
-              <p className="text-sm font-medium text-cs-text">
-                ✅ Location captured
+              <p className="text-sm font-medium text-cs-text flex items-center gap-1.5">
+                <Icon name="checkmark-circle-outline" className="text-base text-emerald-400" />
+                Location captured
               </p>
               <p className="text-xs text-cs-text-muted mt-0.5">
                 {lat?.toFixed(4)}, {lng?.toFixed(4)}
@@ -292,7 +300,12 @@ export default function ReportPage() {
           disabled={!lat || !lng || geoLoading}
           className="w-full"
         >
-          {uploading ? 'Uploading photo...' : submitting ? 'Submitting...' : '📤 Submit Report'}
+          {uploading ? 'Uploading photo...' : submitting ? 'Submitting...' : (
+            <span className="flex items-center gap-2">
+              <Icon name="send-outline" className="text-base" />
+              Submit Report
+            </span>
+          )}
         </Button>
       </form>
     </div>

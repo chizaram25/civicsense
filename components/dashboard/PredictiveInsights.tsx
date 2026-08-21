@@ -1,5 +1,6 @@
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
+import Icon from '@/components/ui/Icon';
 import { getCategoryLabel } from '@/lib/utils';
 import type { PredictiveInsight } from '@/types';
 
@@ -11,7 +12,10 @@ export default function PredictiveInsights({ insights }: PredictiveInsightsProps
   if (!insights || insights.length === 0) {
     return (
       <Card>
-        <h3 className="font-semibold text-cs-text mb-2">🔮 Predictive Insights</h3>
+        <div className="flex items-center gap-2 mb-2">
+          <Icon name="sparkles-outline" className="text-lg text-cs-brass" />
+          <h3 className="font-semibold text-cs-text">Predictive Insights</h3>
+        </div>
         <p className="text-sm text-cs-text-muted">
           Not enough data yet. Insights will appear as more reports are submitted across wards.
         </p>
@@ -22,7 +26,7 @@ export default function PredictiveInsights({ insights }: PredictiveInsightsProps
   return (
     <Card>
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-lg">🔮</span>
+        <Icon name="sparkles-outline" className="text-lg text-cs-brass" />
         <h3 className="font-semibold text-cs-text">Predictive Insights</h3>
         <Badge variant="info" size="sm">AI</Badge>
       </div>
@@ -33,9 +37,16 @@ export default function PredictiveInsights({ insights }: PredictiveInsightsProps
             key={insight.id}
             className="flex items-start gap-3 p-3 rounded-xl bg-cs-bg border border-cs-border"
           >
-            <span className="text-xl mt-0.5">
-              {insight.trend === 'rising' ? '📈' : insight.trend === 'falling' ? '📉' : '📊'}
-            </span>
+            <Icon
+              name={
+                insight.trend === 'rising'
+                  ? 'trending-up-outline'
+                  : insight.trend === 'falling'
+                    ? 'trending-down-outline'
+                    : 'stats-chart-outline'
+              }
+              className="text-xl mt-0.5 text-cs-text-muted flex-shrink-0"
+            />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
                 <span className="font-medium text-sm text-cs-text">{insight.wardName}</span>

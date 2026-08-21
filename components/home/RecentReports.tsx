@@ -8,7 +8,7 @@ export default function RecentReports({ reports }: { reports: IReport[] }) {
   if (!reports || reports.length === 0) {
     return (
       <EmptyState
-        icon="📭"
+        icon="file-tray-outline"
         title="No reports yet"
         description="Be the first to report a civic issue in your community."
         action={

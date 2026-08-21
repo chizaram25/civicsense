@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
 import api from '@/lib/api';
 
 export default function Navbar() {
@@ -13,18 +14,9 @@ export default function Navbar() {
   const [user, setUser] = useState<{ name: string } | null>(null);
 
   useEffect(() => {
-    // Check if we have a stored token and decode it
-    const token = api.getTokenSync();
-    if (token) {
-      try {
-        const payload = JSON.parse(atob(token.split('.')[1]));
-        setUser({ name: payload.email });
-      } catch {
-        setUser(null);
-      }
-    } else {
-      setUser(null);
-    }
+    // Read the stored session (set on login/register) to show the user's name.
+    const stored = api.getUserSync();
+    setUser(stored ? { name: stored.name } : null);
   }, [pathname]);
 
   const handleLogout = () => {
@@ -76,13 +68,7 @@ export default function Navbar() {
             className="md:hidden p-2 rounded-lg border border-cs-border/40 text-cs-text-secondary hover:text-cs-text transition-colors"
             aria-label="Toggle menu"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            <Icon name={mobileOpen ? 'close-outline' : 'menu-outline'} className="w-5 h-5" />
           </button>
         </div>
 

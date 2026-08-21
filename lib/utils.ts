@@ -31,13 +31,15 @@ export function getStatusColor(status: string): string {
   }
 }
 
+// Returns the Ionicons glyph name for a report category.
 export function getCategoryIcon(category: string): string {
   const icons: Record<string, string> = {
-    pothole: '🕳️', streetlight: '💡', garbage: '🗑️', drainage: '🌊',
-    water: '💧', electricity: '⚡', road: '🛣️', vandalism: '🎨',
-    flooding: '🌧️', noise: '🔊', other: '📋',
+    pothole: 'alert-circle-outline', streetlight: 'bulb-outline', garbage: 'trash-outline',
+    drainage: 'rainy-outline', water: 'water-outline', electricity: 'flash-outline',
+    road: 'car-outline', vandalism: 'brush-outline', flooding: 'umbrella-outline',
+    noise: 'volume-high-outline', other: 'clipboard-outline',
   };
-  return icons[category] || '📋';
+  return icons[category] || 'clipboard-outline';
 }
 
 export function getCategoryLabel(category: string): string {

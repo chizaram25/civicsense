@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '@/components/ui/Icon';
 
 export default function Footer() {
   return (
@@ -60,8 +61,12 @@ export default function Footer() {
           <div>
             <h4 className="font-bold text-white text-sm mb-4 uppercase tracking-wider">Contact</h4>
             <ul className="space-y-2.5 text-sm text-white/50">
-              <li>📧 hello@civicsense.app</li>
-              <li>📍 Abuja, Nigeria</li>
+              <li className="flex items-center gap-2">
+                <Icon name="mail-outline" className="text-base" /> hello@civicsense.app
+              </li>
+              <li className="flex items-center gap-2">
+                <Icon name="location-outline" className="text-base" /> Abuja, Nigeria
+              </li>
               <li className="pt-2">
                 <span className="inline-block px-3 py-1.5 border border-white/15 text-xs text-white/40">
                   SD-12 Capstone Project

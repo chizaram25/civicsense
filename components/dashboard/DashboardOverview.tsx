@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import api from '@/lib/api';
+import Icon from '@/components/ui/Icon';
 import { getCategoryIcon, getCategoryLabel, timeAgo, truncate } from '@/lib/utils';
 import type { IReport, Severity, ReportStatus } from '@/types';
 
@@ -281,7 +282,7 @@ export default function DashboardOverview() {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-6xl flex-col items-center justify-center px-4 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cs-border bg-cs-surface text-2xl">
-          📭
+          <Icon name="file-tray-outline" className="text-zinc-500" />
         </div>
         <h2 className="mt-6 text-xl font-semibold text-zinc-100">No reports yet</h2>
         <p className="mt-2 max-w-sm text-sm text-zinc-400">
@@ -405,8 +406,8 @@ export default function DashboardOverview() {
               return (
                 <div key={c.name}>
                   <div className="mb-1.5 flex items-center justify-between text-sm">
-                    <span className="text-zinc-300">
-                      <span className="mr-1.5">{c.icon}</span>
+                    <span className="flex items-center text-zinc-300">
+                      <Icon name={c.icon} className="mr-1.5 text-base" />
                       {c.name}
                     </span>
                     <span className="font-mono text-xs text-zinc-500">{c.count}</span>
@@ -488,7 +489,7 @@ export default function DashboardOverview() {
                     </div>
                   ) : (
                     <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-cs-border bg-cs-surface-alt text-xl">
-                      {report.icon}
+                      <Icon name={report.icon} className="text-zinc-400" />
                     </div>
                   )}
                   <div className="min-w-0 flex-1">

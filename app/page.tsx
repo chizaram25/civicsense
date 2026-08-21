@@ -8,6 +8,7 @@ import { SkeletonList } from '@/components/ui/Skeleton';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import CountUp from '@/components/ui/CountUp';
+import Icon from '@/components/ui/Icon';
 import Link from 'next/link';
 import api from '@/lib/api';
 import type { IReport } from '@/types';
@@ -15,10 +16,10 @@ import type { IReport } from '@/types';
 export default function Home() {
   const [reports, setReports] = useState<IReport[]>([]);
   const [stats, setStats] = useState([
-    { label: 'Issues Reported', value: 0, icon: '📋' },
-    { label: 'Issues Resolved', value: 0, icon: '✅' },
-    { label: 'Wards Active', value: 1, icon: '🏘️' },
-    { label: 'Community Members', value: 'Growing', icon: '👥' },
+    { label: 'Issues Reported', value: 0, icon: 'document-text-outline' },
+    { label: 'Issues Resolved', value: 0, icon: 'checkmark-done-outline' },
+    { label: 'Wards Active', value: 1, icon: 'home-outline' },
+    { label: 'Community Members', value: 'Growing', icon: 'people-outline' },
   ]);
   const [loading, setLoading] = useState(true);
 
@@ -32,10 +33,10 @@ export default function Home() {
             (r: IReport) => r.status === 'resolved' || r.status === 'verified'
           ).length;
           setStats([
-            { label: 'Issues Reported', value: data.total || data.data?.length || 0, icon: '📋' },
-            { label: 'Issues Resolved', value: resolved, icon: '✅' },
-            { label: 'Wards Active', value: 1, icon: '🏘️' },
-            { label: 'Community Members', value: 'Growing', icon: '👥' },
+            { label: 'Issues Reported', value: data.total || data.data?.length || 0, icon: 'document-text-outline' },
+            { label: 'Issues Resolved', value: resolved, icon: 'checkmark-done-outline' },
+            { label: 'Wards Active', value: 1, icon: 'home-outline' },
+            { label: 'Community Members', value: 'Growing', icon: 'people-outline' },
           ]);
         }
       } catch { /* default stats */ }
@@ -80,12 +81,12 @@ export default function Home() {
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 stagger">
             {[
-              { step: '01', title: 'Report an Issue', body: 'Snap a photo of any infrastructure problem. GPS location is captured automatically. Submit in under 60 seconds.', icon: '📸' },
-              { step: '02', title: 'AI Analysis & Community Votes', body: 'Our AI identifies the issue and calculates impact. Your neighbors upvote what matters. Priority emerges from collective input.', icon: '🤖' },
-              { step: '03', title: 'Track & Verify Resolution', body: 'Officials respond. You verify the fix. Every response — or lack of one — becomes public record on ward scorecards.', icon: '✅' },
+              { step: '01', title: 'Report an Issue', body: 'Snap a photo of any infrastructure problem. GPS location is captured automatically. Submit in under 60 seconds.', icon: 'camera-outline' },
+              { step: '02', title: 'AI Analysis & Community Votes', body: 'Our AI identifies the issue and calculates impact. Your neighbors upvote what matters. Priority emerges from collective input.', icon: 'hardware-chip-outline' },
+              { step: '03', title: 'Track & Verify Resolution', body: 'Officials respond. You verify the fix. Every response — or lack of one — becomes public record on ward scorecards.', icon: 'checkmark-done-outline' },
             ].map((item) => (
               <div key={item.step} className="card-3d group p-6 rounded-2xl bg-cs-surface border border-cs-border/40">
-                <div className="text-4xl mb-4">{item.icon}</div>
+                <Icon name={item.icon} className="text-4xl mb-4 text-cs-brass" />
                 <p className="text-xs font-bold text-cs-brass uppercase tracking-[0.15em] mb-2">Step {item.step}</p>
                 <h3 className="text-lg font-bold text-cs-text mb-3">{item.title}</h3>
                 <p className="text-sm text-cs-text-secondary leading-relaxed">{item.body}</p>

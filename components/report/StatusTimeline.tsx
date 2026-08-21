@@ -1,12 +1,13 @@
 import { cn, formatDateTime } from '@/lib/utils';
+import Icon from '@/components/ui/Icon';
 import type { TimelineEntry } from '@/types';
 
 const statusConfig: Record<string, { icon: string; label: string; color: string }> = {
-  submitted: { icon: '📝', label: 'Reported', color: 'bg-amber-400' },
-  acknowledged: { icon: '✅', label: 'Acknowledged', color: 'bg-blue-500' },
-  in_progress: { icon: '🔧', label: 'In Progress', color: 'bg-purple-500' },
-  resolved: { icon: '🎉', label: 'Resolved', color: 'bg-emerald-500' },
-  verified: { icon: '🏆', label: 'Verified', color: 'bg-teal-500' },
+  submitted: { icon: 'create-outline', label: 'Reported', color: 'bg-amber-400' },
+  acknowledged: { icon: 'checkmark', label: 'Acknowledged', color: 'bg-blue-500' },
+  in_progress: { icon: 'construct-outline', label: 'In Progress', color: 'bg-purple-500' },
+  resolved: { icon: 'checkmark-done-outline', label: 'Resolved', color: 'bg-emerald-500' },
+  verified: { icon: 'trophy-outline', label: 'Verified', color: 'bg-teal-500' },
 };
 
 export default function StatusTimeline({ timeline }: { timeline: TimelineEntry[] }) {
@@ -32,7 +33,7 @@ export default function StatusTimeline({ timeline }: { timeline: TimelineEntry[]
                 'flex items-center justify-center w-8 h-8 rounded-full text-white text-sm flex-shrink-0',
                 config.color
               )}>
-                {config.icon}
+                <Icon name={config.icon} className="text-sm" />
               </div>
               {!isLast && (
                 <div className="w-0.5 flex-1 bg-cs-border my-1" />

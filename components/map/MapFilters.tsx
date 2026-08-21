@@ -1,16 +1,17 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import Icon from '@/components/ui/Icon';
 import type { ReportCategory, ReportStatus } from '@/types';
 
 const categories: { value: ReportCategory | 'all'; label: string; icon: string }[] = [
-  { value: 'all', label: 'All', icon: '🌐' },
-  { value: 'pothole', label: 'Potholes', icon: '🕳️' },
-  { value: 'streetlight', label: 'Lights', icon: '💡' },
-  { value: 'garbage', label: 'Garbage', icon: '🗑️' },
-  { value: 'drainage', label: 'Drainage', icon: '🌊' },
-  { value: 'road', label: 'Roads', icon: '🛣️' },
-  { value: 'flooding', label: 'Flooding', icon: '🌧️' },
+  { value: 'all', label: 'All', icon: 'globe-outline' },
+  { value: 'pothole', label: 'Potholes', icon: 'alert-circle-outline' },
+  { value: 'streetlight', label: 'Lights', icon: 'bulb-outline' },
+  { value: 'garbage', label: 'Garbage', icon: 'trash-outline' },
+  { value: 'drainage', label: 'Drainage', icon: 'rainy-outline' },
+  { value: 'road', label: 'Roads', icon: 'car-outline' },
+  { value: 'flooding', label: 'Flooding', icon: 'umbrella-outline' },
 ];
 
 const statuses: { value: ReportStatus | 'all'; label: string }[] = [
@@ -48,7 +49,7 @@ export default function MapFilters({
                 : 'bg-cs-surface text-cs-text-secondary border-cs-border hover:border-cs-primary/30'
             )}
           >
-            <span>{cat.icon}</span>
+            <Icon name={cat.icon} className="text-base" />
             <span>{cat.label}</span>
           </button>
         ))}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import Icon from '@/components/ui/Icon';
 
 interface ModalProps {
   open: boolean;
@@ -52,7 +53,7 @@ export default function Modal({ open, onClose, title, children, size = 'md' }: M
               className="p-1.5 rounded-lg text-cs-text-muted hover:text-cs-text hover:bg-cs-surface-alt transition-colors font-bold"
               aria-label="Close"
             >
-              ✕
+              <Icon name="close-outline" className="text-lg" />
             </button>
           </div>
         )}
