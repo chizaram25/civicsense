@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import Icon from '@/components/ui/Icon';
 import { useToast } from '@/components/ui/Toast';
 import api from '@/lib/api';
 
@@ -21,8 +23,12 @@ export default function ProfilePage() {
   const [verificationRequest, setVerificationRequest] = useState(true);
   const [weeklyDigest, setWeeklyDigest] = useState(false);
 
-  // Load user profile on mount
+  // Load user profile on mount (only when a session exists).
   useEffect(() => {
+    if (!api.getTokenSync()) {
+      setLoading(false);
+      return;
+    }
     (async () => {
       try {
         const res = await api.getUser();
@@ -35,7 +41,7 @@ export default function ProfilePage() {
           setWeeklyDigest(res.data.notificationPreferences?.weeklyDigest ?? false);
         }
       } catch {
-        // Not authenticated
+        // leave user null — handled by the error state below
       } finally {
         setLoading(false);
       }
@@ -45,9 +51,43 @@ export default function ProfilePage() {
   if (loading) return <LoadingSpinner label="Loading profile..." />;
 
   const token = api.getTokenSync();
-  if (!token || !user) {
-    router.push('/auth/login');
-    return null;
+
+  // Not signed in — show a sign-in prompt on the profile page itself rather
+  // than redirecting away, so tapping "You" always lands here.
+  if (!token) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-16 text-center animate-fade-in">
+        <Icon name="person-outline" className="text-5xl text-cs-text-muted" />
+        <h1 className="text-2xl font-bold text-cs-text mt-4">Your Profile</h1>
+        <p className="text-cs-text-secondary mt-2 mb-6 max-w-sm mx-auto">
+          Sign in to view your reports, manage notification preferences, and keep
+          your contact details up to date.
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Button onClick={() => router.push('/auth/login')} variant="primary" size="lg">Sign In</Button>
+          <Link href="/auth/register" className="text-sm font-medium text-cs-teal hover:underline">
+            Create an account
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // Logged in, but the profile fetch failed (e.g. backend unreachable).
+  if (!user) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-16 text-center animate-fade-in">
+        <Icon name="cloud-offline-outline" className="text-5xl text-cs-text-muted" />
+        <h1 className="text-xl font-bold text-cs-text mt-4">Couldn&apos;t load your profile</h1>
+        <p className="text-cs-text-secondary mt-2 mb-6">
+          We couldn&apos;t reach the server. Check your connection and try again.
+        </p>
+        <div className="flex items-center justify-center gap-3">
+          <Button onClick={() => window.location.reload()} variant="primary">Retry</Button>
+          <Button onClick={() => { api.logout(); router.push('/auth/login'); }} variant="outline">Sign in again</Button>
+        </div>
+      </div>
+    );
   }
 
   const handleSave = async () => {
